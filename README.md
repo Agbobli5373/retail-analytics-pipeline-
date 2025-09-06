@@ -21,6 +21,7 @@ A comprehensive real-time retail analytics pipeline built with modern data engin
 ## ✨ Features
 
 ### 🔧 Core Infrastructure
+
 - **Docker Containerization**: Complete environment isolation with Docker Compose
 - **Apache Kafka**: Real-time event streaming platform
 - **Apache Spark**: Distributed data processing framework
@@ -28,6 +29,7 @@ A comprehensive real-time retail analytics pipeline built with modern data engin
 - **Zookeeper**: Distributed coordination service
 
 ### 📊 Data Processing Pipeline
+
 - **Real-time Data Ingestion**: Simulated retail transaction streaming
 - **Stream Processing**: Apache Spark Structured Streaming
 - **Data Transformation**: dbt for analytics-ready transformations
@@ -35,6 +37,7 @@ A comprehensive real-time retail analytics pipeline built with modern data engin
 - **Interactive Analytics**: Jupyter notebooks with comprehensive visualizations
 
 ### 📈 Analytics & Visualization
+
 - **Product Performance Analytics**: Revenue, sales volume, and trends
 - **Customer Analytics**: Purchase behavior and customer lifetime value
 - **Sales Analytics**: Daily/weekly/monthly performance metrics
@@ -42,6 +45,7 @@ A comprehensive real-time retail analytics pipeline built with modern data engin
 - **Interactive Dashboards**: Matplotlib and Seaborn visualizations
 
 ### 🛠️ Development & Operations
+
 - **Health Monitoring**: Comprehensive system health checks
 - **Error Handling**: Robust error recovery and logging
 - **Configuration Management**: Environment-based configuration
@@ -70,6 +74,7 @@ A comprehensive real-time retail analytics pipeline built with modern data engin
 ```
 
 ### Data Flow
+
 1. **Data Generation**: Retail transaction simulator creates realistic data
 2. **Streaming**: Data streams to Kafka topics in real-time
 3. **Processing**: Spark consumes and processes streaming data
@@ -81,6 +86,7 @@ A comprehensive real-time retail analytics pipeline built with modern data engin
 ## 📋 Prerequisites
 
 ### System Requirements
+
 - **Docker**: Version 20.10 or later
 - **Docker Compose**: Version 2.0 or later
 - **Python**: Version 3.8 or later (for local development)
@@ -89,6 +95,7 @@ A comprehensive real-time retail analytics pipeline built with modern data engin
 - **10GB Disk Space**: For Docker images and data
 
 ### Optional Tools
+
 - **VS Code**: Recommended IDE with Docker and Python extensions
 - **Postman**: For API testing
 - **pgAdmin**: PostgreSQL database management
@@ -97,12 +104,14 @@ A comprehensive real-time retail analytics pipeline built with modern data engin
 ## 🚀 Quick Start
 
 ### 1. Clone the Repository
+
 ```bash
 git clone https://github.com/your-org/retail-analytics-pipeline.git
 cd retail-analytics-pipeline
 ```
 
 ### 2. Environment Setup
+
 ```bash
 # Copy environment template
 cp .env.example .env
@@ -112,6 +121,7 @@ nano .env
 ```
 
 ### 3. Launch the Pipeline
+
 ```bash
 # Start all services
 docker-compose up -d
@@ -121,6 +131,7 @@ docker-compose ps
 ```
 
 ### 4. Run Data Pipeline
+
 ```bash
 # Generate sample data
 docker-compose exec simulator python data_simulator.py --rate 5 --duration 60
@@ -136,6 +147,7 @@ docker-compose exec dagster dagster dev
 ```
 
 ### 5. View Analytics Dashboard
+
 ```bash
 # Open Jupyter notebook
 docker-compose exec notebook jupyter notebook --ip=0.0.0.0 --port=8888 --allow-root
@@ -210,16 +222,19 @@ METRICS_RETENTION_DAYS=30
 ### Service-Specific Configuration
 
 #### PostgreSQL
+
 - **Database**: `retail_analytics`
 - **User**: `retail_user`
 - **Extensions**: `uuid-ossp`, `pg_stat_statements`
 
 #### Kafka
+
 - **Topic**: `retail_transactions`
 - **Partitions**: 3
 - **Replication Factor**: 1
 
 #### Spark
+
 - **Master**: Local mode for development
 - **Executor Memory**: 2GB
 - **Driver Memory**: 1GB
@@ -227,6 +242,7 @@ METRICS_RETENTION_DAYS=30
 ## 📖 Usage
 
 ### Data Generation
+
 ```bash
 # Generate 5 transactions per second for 5 minutes
 python src/data_simulator/simulator.py --rate 5 --duration 300
@@ -240,6 +256,7 @@ python src/data_simulator/simulator.py \
 ```
 
 ### Stream Processing
+
 ```bash
 # Start Spark streaming job
 spark-submit src/spark_processor/processor.py \
@@ -249,6 +266,7 @@ spark-submit src/spark_processor/processor.py \
 ```
 
 ### Data Transformation
+
 ```bash
 # Run all dbt models
 cd src/dbt_models
@@ -262,6 +280,7 @@ dbt test
 ```
 
 ### Pipeline Orchestration
+
 ```bash
 # Start Dagster development server
 cd src/dagster_pipeline
@@ -272,6 +291,7 @@ dagster job execute -f pipeline.py -j analytics_pipeline
 ```
 
 ### Analytics Dashboard
+
 ```bash
 # Start Jupyter server
 jupyter notebook --config jupyter_config.py
@@ -295,6 +315,7 @@ See [docs/api.md](docs/api.md) for comprehensive API documentation including:
 ## 📊 Monitoring
 
 ### Health Checks
+
 ```bash
 # Check all services
 ./scripts/health_check.sh
@@ -306,6 +327,7 @@ curl http://localhost:9090/health/spark
 ```
 
 ### Metrics Dashboard
+
 ```bash
 # View real-time metrics
 curl http://localhost:9090/metrics/pipeline
@@ -315,6 +337,7 @@ curl http://localhost:9090/metrics/database
 ```
 
 ### Logging
+
 ```bash
 # View service logs
 docker-compose logs -f postgres
@@ -347,6 +370,7 @@ See [docs/deployment.md](docs/deployment.md) for production deployment guides in
 - Scaling Strategies
 
 ### Quick Production Deployment
+
 ```bash
 # Use production compose file
 docker-compose -f docker-compose.prod.yml up -d
@@ -367,6 +391,7 @@ docker-compose -f docker-compose.prod.yml exec monitoring prometheus
 5. Open a Pull Request
 
 ### Development Guidelines
+
 - Follow PEP 8 style guidelines
 - Add tests for new features
 - Update documentation
@@ -385,7 +410,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **dbt**: For data transformation best practices
 - **Dagster**: For pipeline orchestration
 - **Docker**: For containerization
-
 
 **Happy Analyzing! 🎉**
 

@@ -7,6 +7,7 @@ This guide covers deploying the retail analytics pipeline to production environm
 ## 📋 Prerequisites
 
 ### System Requirements
+
 - **OS**: Linux (Ubuntu 20.04+ recommended)
 - **CPU**: 4+ cores
 - **RAM**: 16GB+ recommended
@@ -14,6 +15,7 @@ This guide covers deploying the retail analytics pipeline to production environm
 - **Network**: Stable internet connection
 
 ### Software Requirements
+
 - **Docker**: 24.0+
 - **Docker Compose**: 2.20+
 - **Git**: 2.30+
@@ -22,6 +24,7 @@ This guide covers deploying the retail analytics pipeline to production environm
 ## 🔧 Production Configuration
 
 ### Environment Variables
+
 Create a `.env.prod` file:
 
 ```bash
@@ -49,10 +52,11 @@ BACKUP_FREQUENCY=daily
 ```
 
 ### Production Docker Compose
+
 Create `docker-compose.prod.yml`:
 
 ```yaml
-version: '3.8'
+version: "3.8"
 
 services:
   # PostgreSQL Database
@@ -107,7 +111,7 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
-      KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'true'
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
     volumes:
       - kafka_data:/var/lib/kafka/data
     ports:
@@ -116,7 +120,11 @@ services:
       - retail_network
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "kafka-broker-api-versions --bootstrap-server localhost:9092"]
+      test:
+        [
+          "CMD-SHELL",
+          "kafka-broker-api-versions --bootstrap-server localhost:9092",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -508,20 +516,20 @@ if __name__ == '__main__':
 ```yaml
 # Alert manager configuration
 global:
-  smtp_smtp: 'smtp.gmail.com:587'
-  smtp_from: 'alerts@company.com'
+  smtp_smtp: "smtp.gmail.com:587"
+  smtp_from: "alerts@company.com"
 
 route:
-  group_by: ['alertname']
+  group_by: ["alertname"]
   group_wait: 10s
   group_interval: 10s
   repeat_interval: 1h
-  receiver: 'email'
+  receiver: "email"
 
 receivers:
-- name: 'email'
-  email_configs:
-  - to: 'team@company.com'
+  - name: "email"
+    email_configs:
+      - to: "team@company.com"
 ```
 
 ## 🔄 CI/CD Pipeline
@@ -534,19 +542,19 @@ name: Deploy to Production
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v3
+      - uses: actions/checkout@v3
 
-    - name: Deploy to production
-      run: |
-        echo "Deploying to production..."
-        # Add deployment commands here
+      - name: Deploy to production
+        run: |
+          echo "Deploying to production..."
+          # Add deployment commands here
 ```
 
 ### Blue-Green Deployment
@@ -581,17 +589,20 @@ docker-compose -f docker-compose.green.yml stop
 ## 📞 Support & Maintenance
 
 ### Regular Tasks
+
 - Daily: Check service health
 - Weekly: Review logs and metrics
 - Monthly: Update Docker images
 - Quarterly: Security updates and patches
 
 ### Emergency Contacts
+
 - DevOps Team: devops@company.com
 - Database Admin: dba@company.com
 - Infrastructure: infra@company.com
 
 ### Documentation Updates
+
 - Keep runbooks current
 - Update incident response procedures
 - Maintain knowledge base

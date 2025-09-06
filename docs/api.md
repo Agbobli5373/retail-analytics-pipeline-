@@ -11,6 +11,7 @@ This document provides detailed API documentation for all components in the reta
 Generates realistic retail transaction data for testing and development.
 
 #### Constructor
+
 ```python
 simulator = RetailDataSimulator(
     rate=5,           # Transactions per second
@@ -23,9 +24,11 @@ simulator = RetailDataSimulator(
 #### Methods
 
 ##### `generate_transaction() -> dict`
+
 Generates a single transaction record.
 
 **Returns:**
+
 ```json
 {
   "transaction_id": "TXN_1757152881143335_5147",
@@ -45,9 +48,11 @@ Generates a single transaction record.
 ```
 
 ##### `start_streaming() -> None`
+
 Starts the data streaming process to Kafka.
 
 ##### `stop_streaming() -> None`
+
 Stops the data streaming process.
 
 ## ⚡ Spark Processor API
@@ -57,6 +62,7 @@ Stops the data streaming process.
 Processes real-time transaction data from Kafka using Apache Spark.
 
 #### Constructor
+
 ```python
 processor = RetailSparkProcessor(
     kafka_bootstrap_servers='localhost:9092',
@@ -71,26 +77,32 @@ processor = RetailSparkProcessor(
 #### Methods
 
 ##### `process_stream() -> None`
+
 Starts the Spark streaming job to process Kafka messages.
 
 **Processing Logic:**
+
 1. Reads JSON messages from Kafka
 2. Parses transaction data
 3. Performs real-time aggregations
 4. Writes to PostgreSQL
 
 ##### `create_aggregations(df: DataFrame) -> DataFrame`
+
 Creates real-time aggregations from transaction stream.
 
 **Parameters:**
+
 - `df`: Spark DataFrame with transaction data
 
 **Returns:** DataFrame with aggregated metrics
 
 ##### `write_to_postgres(df: DataFrame, table: str) -> None`
+
 Writes DataFrame to PostgreSQL table.
 
 **Parameters:**
+
 - `df`: Spark DataFrame to write
 - `table`: Target table name
 
@@ -120,6 +132,7 @@ CREATE TABLE raw_transactions (
 ### Analytics Tables
 
 #### Product Performance
+
 ```sql
 CREATE TABLE analytics.product_performance (
     product_id INTEGER PRIMARY KEY,
@@ -137,6 +150,7 @@ CREATE TABLE analytics.product_performance (
 ```
 
 #### User Analytics
+
 ```sql
 CREATE TABLE analytics.user_analytics (
     user_id INTEGER PRIMARY KEY,
@@ -154,6 +168,7 @@ CREATE TABLE analytics.user_analytics (
 ```
 
 #### Daily Sales Summary
+
 ```sql
 CREATE TABLE analytics.daily_sales_summary (
     transaction_date DATE PRIMARY KEY,
@@ -250,6 +265,7 @@ ORDER BY transaction_date DESC
 ### Assets
 
 #### `raw_transactions` Asset
+
 ```python
 @asset
 def raw_transactions() -> pd.DataFrame:
@@ -259,6 +275,7 @@ def raw_transactions() -> pd.DataFrame:
 ```
 
 #### `product_performance` Asset
+
 ```python
 @asset
 def product_performance(raw_transactions: pd.DataFrame) -> pd.DataFrame:
@@ -268,6 +285,7 @@ def product_performance(raw_transactions: pd.DataFrame) -> pd.DataFrame:
 ```
 
 #### `user_analytics` Asset
+
 ```python
 @asset
 def user_analytics(raw_transactions: pd.DataFrame) -> pd.DataFrame:
@@ -277,6 +295,7 @@ def user_analytics(raw_transactions: pd.DataFrame) -> pd.DataFrame:
 ```
 
 #### `daily_sales_summary` Asset
+
 ```python
 @asset
 def daily_sales_summary(raw_transactions: pd.DataFrame) -> pd.DataFrame:
@@ -288,6 +307,7 @@ def daily_sales_summary(raw_transactions: pd.DataFrame) -> pd.DataFrame:
 ### Schedules
 
 #### Daily Analytics Update
+
 ```python
 @schedule(
     cron_schedule="0 2 * * *",  # Daily at 2 AM
@@ -303,9 +323,11 @@ def daily_analytics_update():
 ### Data Loading Functions
 
 #### `load_analytics_data() -> dict`
+
 Loads all analytics data from database.
 
 **Returns:**
+
 ```python
 {
     'products': pd.DataFrame,
@@ -316,6 +338,7 @@ Loads all analytics data from database.
 ```
 
 #### `get_db_connection() -> psycopg2.connection`
+
 Establishes database connection.
 
 **Returns:** PostgreSQL connection object
@@ -323,33 +346,36 @@ Establishes database connection.
 ### Visualization Functions
 
 #### `create_sales_trend_plot(daily_sales: pd.DataFrame) -> matplotlib.figure.Figure`
+
 Creates sales trend visualization.
 
 #### `create_product_performance_plot(products: pd.DataFrame) -> matplotlib.figure.Figure`
+
 Creates product performance visualization.
 
 #### `create_customer_analysis_plot(users: pd.DataFrame) -> matplotlib.figure.Figure`
+
 Creates customer analysis visualization.
 
 ## 🔧 Configuration API
 
 ### Environment Variables
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `POSTGRES_HOST` | PostgreSQL host | `localhost` |
-| `POSTGRES_PORT` | PostgreSQL port | `5432` |
-| `POSTGRES_DB` | Database name | `retail_analytics` |
-| `POSTGRES_USER` | Database user | `retail_user` |
-| `POSTGRES_PASSWORD` | Database password | `retail_password` |
-| `KAFKA_BOOTSTRAP_SERVERS` | Kafka servers | `localhost:9092` |
-| `KAFKA_TOPIC` | Kafka topic | `retail_transactions` |
-| `SPARK_MASTER` | Spark master URL | `local[*]` |
+| Variable                  | Description       | Default               |
+| ------------------------- | ----------------- | --------------------- |
+| `POSTGRES_HOST`           | PostgreSQL host   | `localhost`           |
+| `POSTGRES_PORT`           | PostgreSQL port   | `5432`                |
+| `POSTGRES_DB`             | Database name     | `retail_analytics`    |
+| `POSTGRES_USER`           | Database user     | `retail_user`         |
+| `POSTGRES_PASSWORD`       | Database password | `retail_password`     |
+| `KAFKA_BOOTSTRAP_SERVERS` | Kafka servers     | `localhost:9092`      |
+| `KAFKA_TOPIC`             | Kafka topic       | `retail_transactions` |
+| `SPARK_MASTER`            | Spark master URL  | `local[*]`            |
 
 ### Docker Compose Configuration
 
 ```yaml
-version: '3.8'
+version: "3.8"
 services:
   postgres:
     image: postgres:15
@@ -380,9 +406,11 @@ services:
 ### Health Check Endpoints
 
 #### `/health/postgres`
+
 Checks PostgreSQL connectivity.
 
 **Response:**
+
 ```json
 {
   "status": "healthy",
@@ -391,9 +419,11 @@ Checks PostgreSQL connectivity.
 ```
 
 #### `/health/kafka`
+
 Checks Kafka connectivity.
 
 **Response:**
+
 ```json
 {
   "status": "healthy",
@@ -403,9 +433,11 @@ Checks Kafka connectivity.
 ```
 
 #### `/health/spark`
+
 Checks Spark cluster status.
 
 **Response:**
+
 ```json
 {
   "status": "healthy",
@@ -418,9 +450,11 @@ Checks Spark cluster status.
 ### Metrics Endpoints
 
 #### `/metrics/pipeline`
+
 Pipeline performance metrics.
 
 **Response:**
+
 ```json
 {
   "transactions_processed": 15420,
@@ -431,9 +465,11 @@ Pipeline performance metrics.
 ```
 
 #### `/metrics/database`
+
 Database performance metrics.
 
 **Response:**
+
 ```json
 {
   "connections_active": 5,
@@ -450,6 +486,7 @@ Database performance metrics.
 ### Authentication
 
 #### JWT Token Generation
+
 ```python
 def generate_token(user_id: str, role: str) -> str:
     """Generate JWT token for API access"""
@@ -457,6 +494,7 @@ def generate_token(user_id: str, role: str) -> str:
 ```
 
 #### Token Validation
+
 ```python
 def validate_token(token: str) -> dict:
     """Validate JWT token and return claims"""
@@ -466,6 +504,7 @@ def validate_token(token: str) -> dict:
 ### Authorization
 
 #### Role-Based Access Control
+
 ```python
 @require_role('admin')
 def admin_endpoint():
@@ -483,6 +522,7 @@ def analyst_endpoint():
 ### Custom Exceptions
 
 #### `PipelineError`
+
 Base exception for pipeline errors.
 
 ```python
@@ -492,6 +532,7 @@ class PipelineError(Exception):
 ```
 
 #### `DatabaseError`
+
 Database-related errors.
 
 ```python
@@ -501,6 +542,7 @@ class DatabaseError(PipelineError):
 ```
 
 #### `KafkaError`
+
 Kafka-related errors.
 
 ```python
