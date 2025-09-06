@@ -1,0 +1,12 @@
+retail_analytics_dbt:
+  outputs:
+    dev:
+      dbname: retail_analytics
+      host: localhost
+      pass: retail_password
+      port: 5432
+      schema: public
+      threads: 1
+      type: postgres
+      user: retail_user
+  target: dev

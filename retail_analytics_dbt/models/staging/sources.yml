@@ -1,0 +1,39 @@
+version: 2
+
+sources:
+  - name: retail_analytics
+    description: Raw retail analytics data from the real-time pipeline
+    database: retail_analytics
+    schema: public
+    tables:
+      - name: raw_transactions
+        description: Raw transaction data from the real-time pipeline
+        columns:
+          - name: transaction_id
+            description: Unique transaction identifier
+          - name: user_id
+            description: Unique user identifier
+          - name: user_name
+            description: User's full name
+          - name: user_email
+            description: User's email address
+          - name: user_location
+            description: User's location/city
+          - name: product_id
+            description: Unique product identifier
+          - name: product_name
+            description: Product name
+          - name: product_category
+            description: Product category (Electronics, Clothing, etc.)
+          - name: unit_price
+            description: Price per unit
+          - name: quantity
+            description: Quantity purchased
+          - name: total_amount
+            description: Total transaction amount
+          - name: timestamp
+            description: Transaction timestamp
+          - name: payment_method
+            description: Payment method used
+          - name: processed_at
+            description: When the transaction was processed
